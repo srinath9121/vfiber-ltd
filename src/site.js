@@ -662,7 +662,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initProgressiveScrollReveal();
   initBackToTop();
   initClipboardHelper();
-  initServicesFilter();
 
   // Sakuga navbar buttons: exact original .vf-nav-link / .vf-nav-cta look + independent click -> smooth scroll + done()
   document.querySelectorAll('.vf-nav-links sakuga-button[data-target]').forEach((btn) => {

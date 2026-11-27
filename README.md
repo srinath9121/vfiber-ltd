@@ -42,7 +42,7 @@ VF Technologies exists to eliminate these delivery constraints by acting as an o
 |:---|:---|
 | **Build & Tooling** | Vite 5.4+ with Rollup multi-page HTML bundling |
 | **3D & WebGL Engine** | Three.js (r160+), Custom GLSL Shaders, Post-Processing Passes, Orbit Controls |
-| **Motion & Interactivity** | Custom GSAP-inspired smooth easing, IntersectionObserver for performance pausing, passive scroll bindings |
+| **Motion & Interactivity** | Sakuga VFX (`<sakuga-button>`, `<sakuga-toast>`, `SakugaFX` spring/canvas effects), IntersectionObserver pausing, passive scroll bindings |
 | **Styling & UI** | Custom Liquid-Glass design system, CSS Grid/Flexbox, `Space Grotesk` & `Playfair Display` typography |
 | **Testing & Verification** | Automated Playwright Test Suite (`tests/`) covering cross-browser responsiveness and form logic |
 
@@ -63,13 +63,13 @@ The platform integrates and showcases our production engineering toolchain:
 ### 7-Stage Procurement Page Sequence
 ```
 ┌────────────────────────────────────────────────────────┐
-│  01. Sticky Liquid-Glass Navbar + Services Dropdown    │
+│  01. Sticky Liquid-Glass Navbar + Sakuga VFX Buttons   │
 ├────────────────────────────────────────────────────────┤
 │  02. Scoped 3D Three.js Hero Canvas & Telemetry Slides │
 ├────────────────────────────────────────────────────────┤
 │  03. Know Our Company (#about) — Executive Story       │
 ├────────────────────────────────────────────────────────┤
-│  04. Our Services Matrix (#services) — Filter Tabs     │
+│  04. Our Services Matrix (#services) — 4 Disciplines   │
 ├────────────────────────────────────────────────────────┤
 │  05. Impact & Metrics Strip (#metrics) — Animated Telemetry│
 ├────────────────────────────────────────────────────────┤
@@ -91,6 +91,8 @@ vfiber-ltd/
 │   ├── osp-fiber.html             # 03 // OSP Fiber & FTTH architecture
 │   └── pole-loading-analysis.html # 04 // O-Calc Pro structural engineering
 ├── public/
+│   ├── button.js                  # Sakuga VFX primary/secondary button web component
+│   ├── toast.js                   # Sakuga VFX status toast web component
 │   ├── partners/                  # High-resolution toolchain logos (QGIS, ARAMIS, FROG, etc.)
 │   ├── services/                  # Deliverables & service reference assets
 │   ├── testimonials/              # Client leadership imagery

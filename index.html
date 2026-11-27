@@ -2013,6 +2013,24 @@
         transform-style: preserve-3d;
       }
       .vf-nav-cta:hover { background:transparent; color:#F8F3F0; }
+      #vf-nav-connect {
+        --sk-card: #F8F3F0;
+        --sk-ink: #014BAA;
+        --sk-btn-line: #F8F3F0;
+        --sk-r: 4px;
+        --sk-bw: 2px;
+        --sk-btn-sh: 0 4px 18px rgba(0, 0, 0, 0.2);
+        --sk-acc: #00CFFF;
+      }
+      .vf-nav-sakuga {
+        --sk-card: transparent;
+        --sk-ink: #F8F3F0;
+        --sk-alt-line: transparent;
+        --sk-alt-sh: none;
+        --sk-r: 4px;
+        --sk-bw: 1px;
+        --sk-acc: #00CFFF;
+      }
 
       /* Magnetic Element Physics Optimization */
       .vf-magnetic {
@@ -2608,10 +2626,10 @@
         </div>
       </a>
       <div class="vf-nav-links">
-        <a href="#hero-webgl-container" class="vf-nav-link">Home</a>
-        <a href="#about" class="vf-nav-link">About Us</a>
+        <sakuga-button variant="secondary" class="vf-nav-sakuga" data-target="#hero-webgl-container">Home</sakuga-button>
+        <sakuga-button variant="secondary" class="vf-nav-sakuga" data-target="#about">About Us</sakuga-button>
         <div class="vf-nav-dropdown">
-          <a href="#services" class="vf-nav-link">Services ▾</a>
+          <sakuga-button variant="secondary" class="vf-nav-sakuga" data-target="#services">Services ▾</sakuga-button>
           <div class="vf-nav-dropdown-menu">
             <a href="/services/osp-fiber.html" class="vf-nav-dropdown-item">01 // OSP Fiber &amp; FTTH</a>
             <a href="/services/pole-loading-analysis.html" class="vf-nav-dropdown-item">02 // Pole Loading (O-Calc Pro)</a>
@@ -2619,9 +2637,9 @@
             <a href="/services/research-permitting.html" class="vf-nav-dropdown-item">04 // Research &amp; Permitting</a>
           </div>
         </div>
-        <a href="#technology" class="vf-nav-link">Tech Stack</a>
-        <a href="#metrics" class="vf-nav-link">Metrics</a>
-        <a href="#contact" class="vf-nav-cta">Let's Connect</a>
+        <sakuga-button variant="secondary" class="vf-nav-sakuga" data-target="#technology">Tech Stack</sakuga-button>
+        <sakuga-button variant="secondary" class="vf-nav-sakuga" data-target="#metrics">Metrics</sakuga-button>
+        <sakuga-button id="vf-nav-connect" data-target="#contact">Let's Connect</sakuga-button>
       </div>
       <button id="vf-hamburger" data-testid="mobile-menu-toggle" aria-label="Open menu">
         <span></span><span></span><span></span>
@@ -3128,6 +3146,7 @@
     <!-- Copy Feedback Toast Notification -->
     <div id="vf-copy-toast" class="vf-copy-toast" role="status" aria-live="polite">✓ Copied to clipboard!</div>
 
+    <script src="/button.js"></script>
     <script type="module" src="/src/site.js"></script>
   </body>
 </html>

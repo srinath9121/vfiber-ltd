@@ -654,5 +654,28 @@ document.addEventListener('DOMContentLoaded', () => {
   initBackToTop();
   initClipboardHelper();
   initServicesFilter();
+
+  // Sakuga navbar buttons: exact original .vf-nav-link / .vf-nav-cta look + independent click -> smooth scroll + done()
+  document.querySelectorAll('.vf-nav-links sakuga-button[data-target]').forEach((btn) => {
+    if (btn.shadowRoot) {
+      const style = document.createElement('style');
+      if (btn.id === 'vf-nav-connect') {
+        style.textContent = `.btn { font-family: 'Space Grotesk', monospace !important; font-style: normal !important; font-size: 0.84rem !important; font-weight: 800 !important; letter-spacing: 0.14em !important; text-transform: uppercase !important; padding: 11px 26px !important; line-height: normal !important; border-radius: 4px !important; }`;
+      } else {
+        style.textContent = `.btn { font-family: 'Space Grotesk', sans-serif !important; font-style: normal !important; font-size: 0.92rem !important; font-weight: 700 !important; letter-spacing: 0.08em !important; padding: 8px 18px !important; line-height: normal !important; border-radius: 4px !important; transition: color 0.2s, background 0.2s !important; } .btn:hover { color: #014BAA !important; background: #F8F3F0 !important; }`;
+      }
+      btn.shadowRoot.appendChild(style);
+    }
+    btn.addEventListener('click', () => {
+      const targetSel = btn.getAttribute('data-target');
+      const targetEl = targetSel ? document.querySelector(targetSel) : null;
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth' });
+      }
+      if (typeof btn.done === 'function') {
+        btn.done();
+      }
+    });
+  });
 });
 

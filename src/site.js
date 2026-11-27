@@ -553,10 +553,15 @@ function initBackToTop() {
 
 // ── 7.7. COPY-TO-CLIPBOARD WITH TOAST ──
 function initClipboardHelper() {
+  const sakugaToast = document.getElementById('vf-sakuga-toast');
   const toast = document.getElementById('vf-copy-toast');
   let toastTimer = null;
 
   function showToast(msg = '✓ Copied to clipboard!') {
+    if (sakugaToast && typeof sakugaToast.show === 'function') {
+      sakugaToast.show(msg);
+      return;
+    }
     if (!toast) return;
     toast.textContent = msg;
     toast.classList.add('show');

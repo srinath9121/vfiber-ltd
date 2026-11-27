@@ -382,6 +382,10 @@ function initRfqForm() {
     // Safe execution
     if (errEl) errEl.style.display = 'none';
     if (succEl) succEl.style.display = 'block';
+    const sakugaToast = document.getElementById('vf-sakuga-toast');
+    if (sakugaToast && typeof sakugaToast.show === 'function') {
+      sakugaToast.show('Inquiry Submitted!');
+    }
     form.reset();
   });
 }
@@ -677,5 +681,21 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // Sakuga VFX on circular arrow buttons (Hero Prev/Next + Back to Top) preserving exact appearance
+  if (window.SakugaFX) {
+    const { at, burst, ring, lines } = window.SakugaFX;
+    ['vf-hero-prev-btn', 'vf-hero-next-btn', 'vf-back-to-top'].forEach((id) => {
+      const arrowBtn = document.getElementById(id);
+      if (!arrowBtn) return;
+      arrowBtn.addEventListener('click', () => {
+        const c = at(arrowBtn);
+        burst(c.x, c.y, { size: 22, n: 6 });
+        ring(c.x, c.y, { r: 28, life: 0.35 });
+        const dir = id === 'vf-hero-prev-btn' ? Math.PI : id === 'vf-hero-next-btn' ? 0 : -Math.PI / 2;
+        lines(c.x, c.y, { n: 5, dir, len: 36, spread: 14, life: 0.28 });
+      });
+    });
+  }
 });
 

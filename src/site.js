@@ -701,6 +701,15 @@ document.addEventListener('DOMContentLoaded', () => {
         lines(c.x, c.y, { n: 5, dir, len: 36, spread: 14, life: 0.28 });
       });
     });
+
+    // Sakuga VFX on Hero Action CTAs (.vf-hero-btn-primary / .vf-hero-btn-secondary)
+    document.querySelectorAll('.vf-hero-btn-primary, .vf-hero-btn-secondary').forEach((cta) => {
+      cta.addEventListener('click', () => {
+        const c = at(cta);
+        burst(c.x, c.y, { size: 22, n: 6 });
+        ring(c.x, c.y, { r: 30, life: 0.35 });
+      });
+    });
   }
 });
 

@@ -41,7 +41,7 @@ export const SITE_CONFIG = {
   contact: {
     phoneDisplay:   '+91 91210 67876',
     phoneHref:      'tel:+919121067876',
-    email:          'services@vf-technologies.com',
+    email:          'Info@vf-technologies.com',
     address:        'Madhapur, Hyderabad, Telangana, India.',
     linkedinUrl:    'https://www.linkedin.com/company/venkateswara-fiber-technologies-pvt-ltd',
     operatingHours: 'Mon – Sat | US & IST Overlapping Engineering Shifts'
